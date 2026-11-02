@@ -1,0 +1,5 @@
+class Cancion:
+    def __init__(self, id: str, titulo: str, artista: str, duracion: int):
+        ...
+
+    def __str__(self) -> str: "C002 Luz de marzo - Los Faros (3:32)"
