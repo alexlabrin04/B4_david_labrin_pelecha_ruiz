@@ -8,11 +8,11 @@ class Cancion:
 
         if type(duracion) != int:
 
-            return print("La duracion debe ser un entero")
+            return print("La duración debe ser un entero")
 
         if duracion < 0:
 
-            return print("La duracion no puede ser negativa")
+            return print("La duración no puede ser negativa")
 
         self.id = id
         self.titulo = titulo
