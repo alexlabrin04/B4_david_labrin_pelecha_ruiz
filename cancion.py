@@ -41,4 +41,28 @@ class Cancion:
 
             print(f"{minutos}:{segundos}")
 
+    def __str__(self):
+
+        horas = self.duracion // 3600
+        minutos = (self.duracion % 3600) // 60
+        segundos = self.duracion % 60
+
+        if segundos < 10:
+
+            segundos = "0" + str(segundos)
+
+        if horas > 0:
+
+            if minutos < 10:
+
+                minutos = "0" + str(minutos)
+
+            tiempo = f"{horas}:{minutos}:{segundos}"
+
+        else:
+
+            tiempo = f"{minutos}:{segundos}"
+
+        return print(f"{self.id} {self.titulo} - {self.artista} ({tiempo})")
+
 
