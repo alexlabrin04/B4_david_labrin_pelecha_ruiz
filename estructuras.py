@@ -3,8 +3,8 @@ class Nodo:
     def __init__(self, dato):
 
         self.dato = dato
-        self.ant = None
-        self.sig = None
+        self.anterior = None
+        self.siguiente = None
 
 
 class ListaDoble: 
@@ -13,17 +13,17 @@ class ListaDoble:
 
         self.primero = None
         self.ultimo = None
-        self.n = 0
+        self.tamano = 0
 
 
     def es_vacia(self):
 
-        return self.n == 0
+        return self.tamano == 0
 
 
     def __len__(self):
 
-        return self.n
+        return self.tamano
 
 
     def insertar_final(self, dato):
@@ -37,11 +37,11 @@ class ListaDoble:
 
         else:
 
-            nuevo.ant = self.ultimo
-            self.ultimo.sig = nuevo
+            nuevo.anterior = self.ultimo
+            self.ultimo.siguiente = nuevo
             self.ultimo = nuevo
 
-        self.n += 1
+        self.tamano += 1
 
         return nuevo
 
@@ -58,30 +58,30 @@ class ListaDoble:
 
         nuevo = Nodo(dato)
 
-        nuevo.ant = nodo
-        nuevo.sig = nodo.sig
+        nuevo.anterior = nodo
+        nuevo.siguiente = nodo.siguiente
 
-        if nodo.sig is not None:
+        if nodo.siguiente is not None:
 
-            nodo.sig.ant = nuevo
+            nodo.siguiente.anterior = nuevo
 
         else:
 
             self.ultimo = nuevo
 
-        nodo.sig = nuevo
-        self.n += 1
+        nodo.siguiente = nuevo
+        self.tamano += 1
 
         return nuevo
 
 
     def insertar_en(self, i, dato):
 
-        if i < 0 or i > self.n:
+        if i < 0 or i > self.tamano:
 
             return print("La posición no es válida")
 
-        if i == self.n:
+        if i == self.tamano:
 
             return self.insertar_final(dato)
 
@@ -89,10 +89,10 @@ class ListaDoble:
 
             nuevo = Nodo(dato)
 
-            nuevo.sig = self.primero
-            self.primero.ant = nuevo
+            nuevo.siguiente = self.primero
+            self.primero.anterior = nuevo
             self.primero = nuevo
-            self.n += 1
+            self.tamano += 1
 
             return nuevo
 
@@ -101,7 +101,7 @@ class ListaDoble:
 
         while contador < i - 1:
 
-            nodo_anterior = nodo_anterior.sig
+            nodo_anterior = nodo_anterior.siguiente
             contador += 1
 
         return self.insertar_despues(nodo_anterior, dato)
@@ -113,25 +113,25 @@ class ListaDoble:
 
             return print("El nodo no es válido")
 
-        if nodo.ant is None:
+        if nodo.anterior is None:
 
-            self.primero = nodo.sig
-
-        else:
-
-            nodo.ant.sig = nodo.sig
-
-        if nodo.sig is None:
-
-            self.ultimo = nodo.ant
+            self.primero = nodo.siguiente
 
         else:
 
-            nodo.sig.ant = nodo.ant
+            nodo.anterior.siguiente = nodo.siguiente
 
-        nodo.ant = None
-        nodo.sig = None
-        self.n -= 1
+        if nodo.siguiente is None:
+
+            self.ultimo = nodo.anterior
+
+        else:
+
+            nodo.siguiente.anterior = nodo.anterior
+
+        nodo.anterior = None
+        nodo.siguiente = None
+        self.tamano -= 1
 
 
     def buscar(self, id):
@@ -144,7 +144,7 @@ class ListaDoble:
 
                 return nodo_actual
 
-            nodo_actual = nodo_actual.sig
+            nodo_actual = nodo_actual.siguiente
 
         return None
 
@@ -164,7 +164,7 @@ class ListaDoble:
 
                 return contador
 
-            nodo_actual = nodo_actual.sig
+            nodo_actual = nodo_actual.siguiente
             contador += 1
 
         return print("El nodo no está en la lista")
