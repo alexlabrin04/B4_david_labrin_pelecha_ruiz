@@ -19,3 +19,26 @@ class Cancion:
         self.artista = artista
         self.duracion = duracion
 
+    def formato_duracion(self):
+
+        horas = self.duracion // 3600
+        minutos = (self.duracion % 3600) // 60
+        segundos = self.duracion % 60
+
+        if segundos < 10:
+
+            segundos = "0" + str(segundos)
+
+        if horas > 0:
+
+            if minutos < 10:
+
+                minutos = "0" + str(minutos)
+
+            print(f"{horas}:{minutos}:{segundos}")
+
+        else:
+
+            print(f"{minutos}:{segundos}")
+
+
