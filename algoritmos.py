@@ -44,3 +44,27 @@ def busqueda_binaria_iterativa(lista, id):
             final = medio - 1
 
     return None
+
+def busqueda_binaria_recursiva(lista, id, inicio = 0, final = None):
+
+    if final is None:
+
+        final = len(lista) - 1
+
+    if inicio > final:
+
+        return None
+
+    medio = (inicio + final) // 2
+
+    if lista[medio].id == id:
+
+        return lista[medio]
+
+    elif lista[medio].id < id:
+
+        return busqueda_binaria_recursiva(lista, id, medio + 1, final)
+
+    else:
+
+        return busqueda_binaria_recursiva(lista, id, inicio, medio - 1)
