@@ -1,6 +1,6 @@
 '''
 Esto lo único que hace es buscar los módulos 
-en el directorio actual, para que pueda importar cancion y algoritmos
+en el directorio actual, para que pueda importar la clase cancion y algoritmos
 '''
 
 import sys
@@ -59,8 +59,29 @@ def test_ordenar_vacia():
 
     comprobar("Ordenar lista vacia", len(lista) == 0)
 
+def test_ordenar_ya_ordenada():
+
+    lista = crear_catalogo()
+    ordenar_insercion_lista(lista)
+    ordenar_insercion_lista(lista)
+
+    comprobar("Ordenar lista ya ordenada", sacar_ids(lista) == ["C001", "C002", "C004", "C005", "C007"])
+
+
+def test_ordenar_inversa():
+
+    lista = crear_catalogo()
+    ordenar_insercion_lista(lista)
+    lista.reverse()
+    ordenar_insercion_lista(lista)
+
+    comprobar("Ordenar lista inversa", sacar_ids(lista) == ["C001", "C002", "C004", "C005", "C007"])
+
+
 
 
 print("PRUEBAS DE ORDEN")
 test_ordenar_normal()
 test_ordenar_vacia()
+test_ordenar_ya_ordenada()
+test_ordenar_inversa()
