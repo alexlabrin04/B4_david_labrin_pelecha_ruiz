@@ -135,6 +135,15 @@ def test_busqueda_un_elemento():
     comprobar("Recursiva con un elemento (no existe)", busqueda_binaria_recursiva(lista, "C002") is None)
 
 
+def test_busqueda_extremos():
+
+    lista = crear_catalogo()
+    ordenar_insercion_lista(lista)
+
+    comprobar("Iterativa encuentra el primero", busqueda_binaria_iterativa(lista, "C001").id == "C001")
+    comprobar("Iterativa encuentra el ultimo", busqueda_binaria_iterativa(lista, "C007").id == "C007")
+    comprobar("Recursiva encuentra el primero", busqueda_binaria_recursiva(lista, "C001").id == "C001")
+    comprobar("Recursiva encuentra el ultimo", busqueda_binaria_recursiva(lista, "C007").id == "C007")
 
 
 
@@ -153,3 +162,4 @@ test_busqueda_existentes()
 test_busqueda_inexistentes()
 test_busqueda_vacia()
 test_busqueda_un_elemento()
+test_busqueda_extremos()
