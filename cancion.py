@@ -63,6 +63,6 @@ class Cancion:
 
             tiempo = f"{minutos}:{segundos}"
 
-        return print(f"{self.id} {self.titulo} - {self.artista} ({tiempo})")
+        return f"{self.id} {self.titulo} - {self.artista} ({tiempo})"
 
 
