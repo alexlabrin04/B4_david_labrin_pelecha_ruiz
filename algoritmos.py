@@ -11,3 +11,13 @@ def ordenar_insercion_lista(lista):
             j = j - 1
 
         lista[j + 1] = auxi
+
+def busqueda_secuencial(lista, id):
+
+    for i in range(len(lista)):
+
+        if lista[i].id == id:
+
+            return lista[i]
+
+    return None
