@@ -183,7 +183,7 @@ class Pila:
     def __init__(self):
 
         self.nodo_cima = None
-        self.n = 0
+        self.tamano = 0
 
 
     def apilar(self, x):
@@ -192,7 +192,7 @@ class Pila:
 
         nuevo.sig = self.nodo_cima
         self.nodo_cima = nuevo
-        self.n += 1
+        self.tamano += 1
 
 
     def desapilar(self):
@@ -206,7 +206,7 @@ class Pila:
 
         self.nodo_cima = viejo.sig
         viejo.sig = None
-        self.n -= 1
+        self.tamano -= 1
 
         return valor
 
@@ -222,12 +222,12 @@ class Pila:
 
     def es_vacia(self):
 
-        return self.n == 0
+        return self.tamano == 0
 
 
     def __len__(self):
 
-        return self.n
+        return self.tamano
 
 
 class Cola:
