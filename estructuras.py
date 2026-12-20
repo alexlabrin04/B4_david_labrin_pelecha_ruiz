@@ -13,17 +13,17 @@ class ListaDoble:
 
         self.primero = None
         self.ultimo = None
-        self.tamano = 0
+        self.n = 0
 
 
     def es_vacia(self):
 
-        return self.tamano == 0
+        return self.n == 0
 
 
     def __len__(self):
 
-        return self.tamano
+        return self.n
 
 
     def insertar_final(self, dato):
@@ -41,7 +41,7 @@ class ListaDoble:
             self.ultimo.sig = nuevo
             self.ultimo = nuevo
 
-        self.tamano += 1
+        self.n += 1
 
         return nuevo
 
@@ -70,18 +70,18 @@ class ListaDoble:
             self.ultimo = nuevo
 
         nodo.sig = nuevo
-        self.tamano += 1
+        self.n += 1
 
         return nuevo
 
 
     def insertar_en(self, i, dato):
 
-        if i < 0 or i > self.tamano:
+        if i < 0 or i > self.n:
 
             return print("La posición no es válida")
 
-        if i == self.tamano:
+        if i == self.n:
 
             return self.insertar_final(dato)
 
@@ -92,7 +92,7 @@ class ListaDoble:
             nuevo.sig = self.primero
             self.primero.ant = nuevo
             self.primero = nuevo
-            self.tamano += 1
+            self.n += 1
 
             return nuevo
 
@@ -131,7 +131,7 @@ class ListaDoble:
 
         nodo.ant = None
         nodo.sig = None
-        self.tamano -= 1
+        self.n -= 1
 
 
     def buscar(self, id):
@@ -183,7 +183,7 @@ class Pila:
     def __init__(self):
 
         self.nodo_cima = None
-        self.tamano = 0
+        self.n = 0
 
 
     def apilar(self, x):
@@ -192,7 +192,7 @@ class Pila:
 
         nuevo.sig = self.nodo_cima
         self.nodo_cima = nuevo
-        self.tamano += 1
+        self.n += 1
 
 
     def desapilar(self):
@@ -206,7 +206,7 @@ class Pila:
 
         self.nodo_cima = viejo.sig
         viejo.sig = None
-        self.tamano -= 1
+        self.n -= 1
 
         return valor
 
@@ -222,25 +222,26 @@ class Pila:
 
     def es_vacia(self):
 
-        return self.tamano == 0
+        return self.n == 0
 
 
     def __len__(self):
 
-        return self.tamano
+        return self.n
 
 
 class Cola:
 
     def __init__(self):
 
-        self.nodo_cima = None
+        self.nodo_frente = None
         self.nodo_final = None
-        self.tamano = 0
+        self.n = 0
+
 
     def __len__(self):
 
-        return self.tamano
+        return self.n
 
 
     def encolar(self, x):
@@ -249,7 +250,7 @@ class Cola:
 
         if self.nodo_final is None:
 
-            self.nodo_cima = nuevo
+            self.nodo_frente = nuevo
             self.nodo_final = nuevo
 
         else:
@@ -257,7 +258,7 @@ class Cola:
             self.nodo_final.sig = nuevo
             self.nodo_final = nuevo
 
-        self.tamano += 1
+        self.n += 1
 
 
     def desencolar(self):
@@ -266,32 +267,30 @@ class Cola:
 
             return print("Cola vacia. No se puede desencolar.")
 
-        viejo = self.nodo_cima
+        viejo = self.nodo_frente
         valor = viejo.dato
 
-        self.nodo_cima = viejo.sig
+        self.nodo_frente = viejo.sig
 
-        if self.nodo_cima is None:
+        if self.nodo_frente is None:
 
             self.nodo_final = None
 
         viejo.sig = None
-        self.tamano -= 1
+        self.n -= 1
 
         return valor
 
 
-    def cima(self):
+    def frente(self):
 
         if self.es_vacia():
 
-            return print("Cola vacia. No hay cima.")
+            return print("Cola vacia. No hay frente.")
 
-        return self.nodo_cima.dato
+        return self.nodo_frente.dato
 
 
     def es_vacia(self):
 
-        return self.tamano == 0
-
-
+        return self.n == 0
