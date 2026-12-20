@@ -118,6 +118,25 @@ def test_busqueda_inexistentes():
         comprobar("Binaria iterativa no encuentra " + id, busqueda_binaria_iterativa(lista, id) is None)
         comprobar("Binaria recursiva no encuentra " + id, busqueda_binaria_recursiva(lista, id) is None)
 
+def test_busqueda_vacia():
+
+    comprobar("Secuencial en lista vacia", busqueda_secuencial([], "C001") is None)
+    comprobar("Binaria iterativa en lista vacia", busqueda_binaria_iterativa([], "C001") is None)
+    comprobar("Binaria recursiva en lista vacia", busqueda_binaria_recursiva([], "C001") is None)
+
+
+def test_busqueda_un_elemento():
+
+    lista = [Cancion("C001", "A", "X", 10)]
+
+    comprobar("Iterativa con un elemento (existe)", busqueda_binaria_iterativa(lista, "C001").id == "C001")
+    comprobar("Recursiva con un elemento (existe)", busqueda_binaria_recursiva(lista, "C001").id == "C001")
+    comprobar("Iterativa con un elemento (no existe)", busqueda_binaria_iterativa(lista, "C002") is None)
+    comprobar("Recursiva con un elemento (no existe)", busqueda_binaria_recursiva(lista, "C002") is None)
+
+
+
+
 
 print("PRUEBAS DE ORDEN")
 print(" ")
@@ -132,3 +151,5 @@ print("PRUEBAS DE BUSQUEDA")
 print(" ")
 test_busqueda_existentes()
 test_busqueda_inexistentes()
+test_busqueda_vacia()
+test_busqueda_un_elemento()
