@@ -21,3 +21,26 @@ def busqueda_secuencial(lista, id):
             return lista[i]
 
     return None
+
+def busqueda_binaria_iterativa(lista, id):
+
+    inicio = 0
+    final = len(lista) - 1
+
+    while inicio <= final:
+
+        medio = (inicio + final) // 2
+
+        if lista[medio].id == id:
+
+            return lista[medio]
+
+        elif lista[medio].id < id:
+
+            inicio = medio + 1
+
+        else:
+
+            final = medio - 1
+
+    return None
