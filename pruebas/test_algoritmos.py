@@ -33,3 +33,34 @@ def sacar_ids(lista):
         ids.append(cancion.id)
 
     return ids
+
+def comprobar(nombre, condicion):
+
+    if condicion:
+
+        print("CORRECTO", nombre)
+
+    else:
+
+        print("FALLO", nombre)
+
+def test_ordenar_normal():
+
+    lista = crear_catalogo()
+    ordenar_insercion_lista(lista)
+
+    comprobar("Ordena por id", sacar_ids(lista) == ["C001", "C002", "C004", "C005", "C007"])
+
+
+def test_ordenar_vacia():
+
+    lista = []
+    ordenar_insercion_lista(lista)
+
+    comprobar("Ordenar lista vacia", len(lista) == 0)
+
+
+
+print("PRUEBAS DE ORDEN")
+test_ordenar_normal()
+test_ordenar_vacia()
