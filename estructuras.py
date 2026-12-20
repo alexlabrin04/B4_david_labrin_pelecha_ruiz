@@ -170,3 +170,128 @@ class ListaDoble:
         return print("El nodo no está en la lista")
 
 
+class NodoSimple:
+
+    def __init__(self, dato):
+
+        self.dato = dato
+        self.sig = None
+
+
+class Pila:
+
+    def __init__(self):
+
+        self.nodo_cima = None
+        self.n = 0
+
+
+    def apilar(self, x):
+
+        nuevo = NodoSimple(x)
+
+        nuevo.sig = self.nodo_cima
+        self.nodo_cima = nuevo
+        self.n += 1
+
+
+    def desapilar(self):
+
+        if self.es_vacia():
+
+            return print("Pila vacia. No se puede desapilar.")
+
+        viejo = self.nodo_cima
+        valor = viejo.dato
+
+        self.nodo_cima = viejo.sig
+        viejo.sig = None
+        self.n -= 1
+
+        return valor
+
+
+    def cima(self):
+
+        if self.es_vacia():
+
+            return print("Pila vacia. No hay cima.")
+
+        return self.nodo_cima.dato
+
+
+    def es_vacia(self):
+
+        return self.n == 0
+
+
+    def __len__(self):
+
+        return self.n
+
+
+class Cola:
+
+    def __init__(self):
+
+        self.nodo_cima = None
+        self.nodo_final = None
+        self.tamano = 0
+
+    def __len__(self):
+
+        return self.tamano
+
+
+    def encolar(self, x):
+
+        nuevo = NodoSimple(x)
+
+        if self.nodo_final is None:
+
+            self.nodo_cima = nuevo
+            self.nodo_final = nuevo
+
+        else:
+
+            self.nodo_final.sig = nuevo
+            self.nodo_final = nuevo
+
+        self.tamano += 1
+
+
+    def desencolar(self):
+
+        if self.es_vacia():
+
+            return print("Cola vacia. No se puede desencolar.")
+
+        viejo = self.nodo_cima
+        valor = viejo.dato
+
+        self.nodo_cima = viejo.sig
+
+        if self.nodo_cima is None:
+
+            self.nodo_final = None
+
+        viejo.sig = None
+        self.tamano -= 1
+
+        return valor
+
+
+    def cima(self):
+
+        if self.es_vacia():
+
+            return print("Cola vacia. No hay cima.")
+
+        return self.nodo_cima.dato
+
+
+    def es_vacia(self):
+
+        return self.tamano == 0
+
+
