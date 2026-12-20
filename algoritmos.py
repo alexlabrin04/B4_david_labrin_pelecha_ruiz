@@ -1,4 +1,4 @@
-def ordenar_insercion_lista(lista):
+def ordenar_insercion_array(lista):
 
     for i in range(1, len(lista)):
 
@@ -22,7 +22,7 @@ def busqueda_secuencial(lista, id):
 
     return None
 
-def busqueda_binaria_iterativa(lista, id):
+def busqueda_binaria_iter(lista, id):
 
     inicio = 0
     final = len(lista) - 1
@@ -45,7 +45,7 @@ def busqueda_binaria_iterativa(lista, id):
 
     return None
 
-def busqueda_binaria_recursiva(lista, id, inicio = 0, final = None):
+def busqueda_binaria_rec(lista, id, inicio = 0, final = None):
 
     if final is None:
 
@@ -63,8 +63,8 @@ def busqueda_binaria_recursiva(lista, id, inicio = 0, final = None):
 
     elif lista[medio].id < id:
 
-        return busqueda_binaria_recursiva(lista, id, medio + 1, final)
+        return busqueda_binaria_rec(lista, id, medio + 1, final)
 
     else:
 
-        return busqueda_binaria_recursiva(lista, id, inicio, medio - 1)
+        return busqueda_binaria_rec(lista, id, inicio, medio - 1)

@@ -3,8 +3,8 @@ class Nodo:
     def __init__(self, dato):
 
         self.dato = dato
-        self.anterior = None
-        self.siguiente = None
+        self.ant = None
+        self.sig = None
 
 
 class ListaDoble: 
@@ -37,8 +37,8 @@ class ListaDoble:
 
         else:
 
-            nuevo.anterior = self.ultimo
-            self.ultimo.siguiente = nuevo
+            nuevo.ant = self.ultimo
+            self.ultimo.sig = nuevo
             self.ultimo = nuevo
 
         self.tamano += 1
@@ -58,18 +58,18 @@ class ListaDoble:
 
         nuevo = Nodo(dato)
 
-        nuevo.anterior = nodo
-        nuevo.siguiente = nodo.siguiente
+        nuevo.ant = nodo
+        nuevo.sig = nodo.sig
 
-        if nodo.siguiente is not None:
+        if nodo.sig is not None:
 
-            nodo.siguiente.anterior = nuevo
+            nodo.sig.ant = nuevo
 
         else:
 
             self.ultimo = nuevo
 
-        nodo.siguiente = nuevo
+        nodo.sig = nuevo
         self.tamano += 1
 
         return nuevo
@@ -89,8 +89,8 @@ class ListaDoble:
 
             nuevo = Nodo(dato)
 
-            nuevo.siguiente = self.primero
-            self.primero.anterior = nuevo
+            nuevo.sig = self.primero
+            self.primero.ant = nuevo
             self.primero = nuevo
             self.tamano += 1
 
@@ -101,7 +101,7 @@ class ListaDoble:
 
         while contador < i - 1:
 
-            nodo_anterior = nodo_anterior.siguiente
+            nodo_anterior = nodo_anterior.sig
             contador += 1
 
         return self.insertar_despues(nodo_anterior, dato)
@@ -113,24 +113,24 @@ class ListaDoble:
 
             return print("El nodo no es válido")
 
-        if nodo.anterior is None:
+        if nodo.ant is None:
 
-            self.primero = nodo.siguiente
-
-        else:
-
-            nodo.anterior.siguiente = nodo.siguiente
-
-        if nodo.siguiente is None:
-
-            self.ultimo = nodo.anterior
+            self.primero = nodo.sig
 
         else:
 
-            nodo.siguiente.anterior = nodo.anterior
+            nodo.ant.sig = nodo.sig
 
-        nodo.anterior = None
-        nodo.siguiente = None
+        if nodo.sig is None:
+
+            self.ultimo = nodo.ant
+
+        else:
+
+            nodo.sig.ant = nodo.ant
+
+        nodo.ant = None
+        nodo.sig = None
         self.tamano -= 1
 
 
@@ -144,7 +144,7 @@ class ListaDoble:
 
                 return nodo_actual
 
-            nodo_actual = nodo_actual.siguiente
+            nodo_actual = nodo_actual.sig
 
         return None
 
@@ -164,7 +164,7 @@ class ListaDoble:
 
                 return contador
 
-            nodo_actual = nodo_actual.siguiente
+            nodo_actual = nodo_actual.sig
             contador += 1
 
         return print("El nodo no está en la lista")
