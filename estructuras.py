@@ -6,7 +6,6 @@ class Nodo:
         self.ant = None
         self.sig = None
 
-
 class ListaDoble: 
 
     def __init__(self):
@@ -15,16 +14,13 @@ class ListaDoble:
         self.ultimo = None
         self.n = 0
 
-
     def es_vacia(self):
 
         return self.n == 0
 
-
     def __len__(self):
 
         return self.n
-
 
     def insertar_final(self, dato):
 
@@ -44,7 +40,6 @@ class ListaDoble:
         self.n += 1
 
         return nuevo
-
 
     def insertar_despues(self, nodo, dato):
 
@@ -73,7 +68,6 @@ class ListaDoble:
         self.n += 1
 
         return nuevo
-
 
     def insertar_en(self, i, dato):
 
@@ -106,7 +100,6 @@ class ListaDoble:
 
         return self.insertar_despues(nodo_anterior, dato)
 
-
     def eliminar(self, nodo):
 
         if nodo is None:
@@ -133,7 +126,6 @@ class ListaDoble:
         nodo.sig = None
         self.n -= 1
 
-
     def buscar(self, id):
 
         nodo_actual = self.primero
@@ -147,7 +139,6 @@ class ListaDoble:
             nodo_actual = nodo_actual.sig
 
         return None
-
 
     def indice(self, nodo):
 
@@ -168,6 +159,199 @@ class ListaDoble:
             contador += 1
 
         return print("El nodo no está en la lista")
+
+    def duracion_total_rec(self):
+        
+        def suma(nodo):
+
+            if nodo is None:       
+
+                return 0
+
+            return nodo.dato.duracion + suma(nodo.sig)
+
+        return suma(self.primero)
+
+    def duracion_total_iter(self):  
+
+        total = 0
+        nodo_actual = self.primero
+
+        while nodo_actual is not None:
+
+            total += nodo_actual.dato.duracion
+            nodo_actual = nodo_actual.sig
+
+        return total
+
+    def canciones_de(self, artista):
+
+        resultado = []
+
+        def recorrer(nodo):
+
+            if nodo is None:        
+
+                return
+
+            if nodo.dato.artista == artista:
+
+                resultado.append(nodo.dato.id)
+
+            recorrer(nodo.sig)
+
+        recorrer(self.primero)
+
+        return resultado
+
+    def invertir(self):
+       
+        def invertir_nodo(nodo):
+
+            if nodo is None:
+
+                return
+
+            siguiente = nodo.sig    
+            nodo.sig, nodo.ant = nodo.ant, nodo.sig
+            invertir_nodo(siguiente)
+
+        invertir_nodo(self.primero)
+
+        self.primero, self.ultimo = self.ultimo, self.primero
+
+    def ordenar_insercion(self, clave): 
+       
+        if self.primero is None or self.primero.sig is None:
+            return
+
+        ultimo_ordenado = self.primero
+        actual = self.primero.sig
+
+        while actual is not None:
+
+            siguiente = actual.sig
+
+            if not (clave(actual) < clave(ultimo_ordenado)):
+
+                ultimo_ordenado = actual
+
+            else:
+
+                ultimo_ordenado.sig = siguiente
+
+                if siguiente is not None:
+
+                    siguiente.ant = ultimo_ordenado
+
+                p = ultimo_ordenado
+
+                while p is not None and clave(actual) < clave(p):
+
+                    p = p.ant
+
+                if p is None:
+                    
+                    actual.ant = None
+                    actual.sig = self.primero
+                    self.primero.ant = actual
+                    self.primero = actual
+
+                else:
+                    
+                    actual.ant = p
+                    actual.sig = p.sig
+                    p.sig.ant = actual
+                    p.sig = actual
+
+            actual = siguiente
+
+        self.ultimo = ultimo_ordenado
+
+    def ordenar_merge(self, clave):
+
+        def mitad(cabeza):
+
+            lento = cabeza
+            rapido = cabeza.sig
+
+            while rapido is not None and rapido.sig is not None:
+
+                lento = lento.sig
+                rapido = rapido.sig.sig
+
+            return lento
+
+        def mezclar(izq, der):
+
+            if izq is None:
+
+                return der
+
+            if der is None:
+
+                return izq
+
+            if not (clave(der) < clave(izq)):
+
+                cabeza = izq
+                izq = izq.sig
+
+            else:
+
+                cabeza = der
+                der = der.sig
+
+            cola = cabeza
+
+            while izq is not None and der is not None:
+
+                if not (clave(der) < clave(izq)):
+
+                    cola.sig = izq
+                    izq = izq.sig
+
+                else:
+
+                    cola.sig = der
+                    der = der.sig
+
+                cola = cola.sig
+
+            if izq is not None:
+
+                cola.sig = izq
+
+            else:
+
+                cola.sig = der
+
+            return cabeza
+
+        def ordenar(cabeza):
+
+            if cabeza is None or cabeza.sig is None:
+
+                return cabeza
+
+            medio = mitad(cabeza)
+            segunda = medio.sig
+            medio.sig = None  
+
+            return mezclar(ordenar(cabeza), ordenar(segunda))
+
+        self.primero = ordenar(self.primero)
+
+        anterior = None
+        nodo = self.primero
+
+        while nodo is not None:
+
+            nodo.ant = anterior
+            anterior = nodo
+            nodo = nodo.sig
+
+        self.ultimo = anterior
 
 
 class NodoSimple:
