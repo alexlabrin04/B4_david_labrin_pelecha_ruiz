@@ -19,7 +19,7 @@ def test_lista_un_elemento():
     """Un elemento: insertar en 0 y sus propiedades"""
     l = ListaDoble()
     n = l.insertar_en(0, "solo")
-    assert l.n == 1 and l.primero == l.ultimo == n and n.dato == "solo"
+    assert l.tamano == 1 and l.primero == l.ultimo == n and n.dato == "solo"
     print("[PASS] Lista con un elemento")
 
 
@@ -76,10 +76,8 @@ def test_cola_vacia_y_suceso():
     """Cola vacía y operar sobre ella"""
     c = Cola()
     assert c.es_vacia() and len(c) == 0
-    try: c.desencolar()  # IndexError esperado
-    except IndexError: pass
-    try: c.frente()     # IndexError esperado
-    except IndexError: pass
+    assert c.desencolar() is None  # Ningún error, imprime y devuelve None
+    assert c.cima() is None        # Ningún error, imprime y devuelve None
     print("[PASS] Cola vacía y operar")
 
 
@@ -87,34 +85,35 @@ def test_cola_uno_varios():
     """Cola: un elemento y varios elementos"""
     c = Cola()
     c.encolar("x")
-    assert len(c) == 1 and c.frente() == "x"
+    assert len(c) == 1 and c.cima() == "x"
 
     c.encolar("y"); c.encolar("z")
-    assert len(c) == 3 and c.frente() == "x"
+    assert len(c) == 3 and c.cima() == "x"
     assert c.desencolar() == "x"
-    assert len(c) == 2 and c.frente() == "y"
+    assert len(c) == 2 and c.cima() == "y"
     print("[PASS] Cola con uno y varios elementos")
 
 
 def test_pila_vacia_y_suceso():
     """Pila vacía y operar sobre ella"""
     p = Pila()
-    assert p.es_vacia() and p.tamanyo() == 0
-    assert p.desapilar() is None  # Ningún error, devuelve None
+    assert p.es_vacia() and len(p) == 0
+    assert p.desapilar() is None  # Ningún error, imprime y devuelve None
+    assert p.cima() is None       # Ningún error, imprime y devuelve None
     print("[PASS] Pila vacía y operar")
 
 
 def test_pila_uno_varios():
     """Pila: un elemento y varios elementos"""
     p = Pila()
-    assert p.tamanyo() == 0
+    assert len(p) == 0
     p.apilar("x")
-    assert p.tamanyo() == 1 and p.cima() == "x"
+    assert len(p) == 1 and p.cima() == "x"
     assert p.desapilar() == "x" and p.es_vacia()
 
     p.apilar("a"); p.apilar("b"); p.apilar("c")
-    assert p.tamanyo() == 3 and p.cima() == "c"
-    assert p.desapilar() == "c" and p.tamanyo() == 2
+    assert len(p) == 3 and p.cima() == "c"
+    assert p.desapilar() == "c" and len(p) == 2
     assert p.desapilar() == "b"
     print("[PASS] Pila con uno y varios elementos")
 
