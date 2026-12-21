@@ -1,0 +1,14 @@
+> AGREGAR C099
+Error: C099 no existe en el catálogo
+> INSERTAR C099
+Error: C099 no existe en el catálogo
+> PEDIR C099
+Error: C099 no existe en el catálogo
+> IR_A C099
+Error: C099 no existe en el catálogo
+> BAILAR C001
+Comando desconocido: BAILAR
+> agregar C001
+Comando desconocido: agregar
+> MOSTRAR
+(lista vacía)

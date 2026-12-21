@@ -1,0 +1,24 @@
+> AGREGAR C002
+Añadida: C002 Luz de marzo - Los Faros (3:32)
+> AGREGAR C005
+Añadida: C005 Kilómetro cero - Nube Alta (3:18)
+> AGREGAR C002
+Añadida: C002 Luz de marzo - Los Faros (3:32)
+> AGREGAR C005
+Añadida: C005 Kilómetro cero - Nube Alta (3:18)
+> IR_A C005
+Sonando: C005 Kilómetro cero - Nube Alta (3:18)
+> IR_A C002
+Sonando: C002 Luz de marzo - Los Faros (3:32)
+> IR_A C007
+C007 no está en la lista
+> ELIMINAR
+Eliminada: C002 Luz de marzo - Los Faros (3:32)
+Sonando: C005 Kilómetro cero - Nube Alta (3:18)
+> MOSTRAR
+Lista (3 canciones):
+* 1. C005 Kilómetro cero - Nube Alta (3:18)
+  2. C002 Luz de marzo - Los Faros (3:32)
+  3. C005 Kilómetro cero - Nube Alta (3:18)
+> HISTORIAL 4
+Historial (últimas 3): C005, C002, C005

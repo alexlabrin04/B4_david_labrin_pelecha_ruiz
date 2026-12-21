@@ -1,0 +1,30 @@
+> INSERTAR C003
+Insertada tras la actual: C003 Norte y sur - Kilómetro Sur (3:47)
+> MOSTRAR
+Lista (1 canciones):
+* 1. C003 Norte y sur - Kilómetro Sur (3:47)
+> INSERTAR C005
+Insertada tras la actual: C005 Kilómetro cero - Nube Alta (3:18)
+> MOSTRAR
+Lista (2 canciones):
+* 1. C003 Norte y sur - Kilómetro Sur (3:47)
+  2. C005 Kilómetro cero - Nube Alta (3:18)
+> INSERTAR C008
+Insertada tras la actual: C008 Papel mojado - Kilómetro Sur (3:00)
+> MOSTRAR
+Lista (3 canciones):
+* 1. C003 Norte y sur - Kilómetro Sur (3:47)
+  2. C008 Papel mojado - Kilómetro Sur (3:00)
+  3. C005 Kilómetro cero - Nube Alta (3:18)
+> SIGUIENTE
+Sonando: C008 Papel mojado - Kilómetro Sur (3:00)
+> SIGUIENTE
+Sonando: C005 Kilómetro cero - Nube Alta (3:18)
+> INSERTAR C001
+Insertada tras la actual: C001 Faros al norte - Los Faros (4:23)
+> MOSTRAR
+Lista (4 canciones):
+  1. C003 Norte y sur - Kilómetro Sur (3:47)
+  2. C008 Papel mojado - Kilómetro Sur (3:00)
+* 3. C005 Kilómetro cero - Nube Alta (3:18)
+  4. C001 Faros al norte - Los Faros (4:23)

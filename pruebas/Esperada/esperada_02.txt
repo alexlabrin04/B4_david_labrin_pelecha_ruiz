@@ -1,0 +1,14 @@
+> SIGUIENTE
+Lista vacía
+> ANTERIOR
+Lista vacía
+> ELIMINAR
+Lista vacía
+> DESHACER
+Nada que deshacer
+> MOSTRAR
+(lista vacía)
+> DURACION
+Duración total: 0:00 (0 canciones)
+> BUSCAR_ARTISTA Los Faros
+Ninguna canción de Los Faros
