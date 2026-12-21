@@ -1,0 +1,22 @@
+> PROCESAR
+Procesadas 0 peticiones
+> PEDIR C003
+Petición registrada: C003 (en cola: 1)
+> PROCESAR
+Procesadas 1 peticiones
+> MOSTRAR
+Lista (1 canciones):
+* 1. C003 Norte y sur - Kilómetro Sur (3:47)
+> PEDIR C008
+Petición registrada: C008 (en cola: 1)
+> PEDIR C001
+Petición registrada: C001 (en cola: 2)
+> PROCESAR
+Procesadas 2 peticiones
+> PROCESAR
+Procesadas 0 peticiones
+> MOSTRAR
+Lista (3 canciones):
+* 1. C003 Norte y sur - Kilómetro Sur (3:47)
+  2. C008 Papel mojado - Kilómetro Sur (3:00)
+  3. C001 Faros al norte - Los Faros (4:23)

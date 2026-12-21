@@ -1,0 +1,32 @@
+> AGREGAR C001
+Añadida: C001 Faros al norte - Los Faros (4:23)
+> AGREGAR C002
+Añadida: C002 Luz de marzo - Los Faros (3:32)
+> AGREGAR C004
+Añadida: C004 Ciudad dormida - Marta Solé (3:51)
+> AGREGAR C007
+Añadida: C007 Río de invierno - Marta Solé (4:05)
+> BUSCAR_ARTISTA Los Faros
+Canciones de Los Faros: C001, C002
+> BUSCAR_ARTISTA Marta Solé
+Canciones de Marta Solé: C004, C007
+> BUSCAR_ARTISTA Nube Alta
+Ninguna canción de Nube Alta
+> DURACION
+Duración total: 15:51 (4 canciones)
+> ELIMINAR
+Eliminada: C001 Faros al norte - Los Faros (4:23)
+Sonando: C002 Luz de marzo - Los Faros (3:32)
+> ELIMINAR
+Eliminada: C002 Luz de marzo - Los Faros (3:32)
+Sonando: C004 Ciudad dormida - Marta Solé (3:51)
+> ELIMINAR
+Eliminada: C004 Ciudad dormida - Marta Solé (3:51)
+Sonando: C007 Río de invierno - Marta Solé (4:05)
+> ELIMINAR
+Eliminada: C007 Río de invierno - Marta Solé (4:05)
+Lista vacía
+> DURACION
+Duración total: 0:00 (0 canciones)
+> BUSCAR_ARTISTA Los Faros
+Ninguna canción de Los Faros
