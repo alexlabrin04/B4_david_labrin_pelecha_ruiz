@@ -39,36 +39,29 @@ def cargar_catalogo(ruta):
 
 
 def main():
-    # Los nombres de los archivos se pasan al ejecutar el programa
-    if len(sys.argv) != 3:
-        print("Uso: python main.py catalogo.csv comandos.txt")
-        return
+    while True:
+        numero = input("\nComando a probar (01 al 15, 00 para salir): ")
 
-    # Para que las tildes salgan bien también en Windows
-    sys.stdout.reconfigure(encoding="utf-8")
+        if numero == "00":
+            print("Saliendo del programa...")
+            break
 
-    try:
-        reproductor = Reproductor(cargar_catalogo(sys.argv[1]))
-
-        with open(sys.argv[2], encoding="utf-8-sig") as f:
-            lineas = f.read().splitlines()
-
-    except (OSError, UnicodeDecodeError, csv.Error) as error:
-        print(f"Error al leer el archivo: {error}")
-        return
-
-    for linea in lineas:
-        linea = linea.strip()
-
-        if not linea:
+        if not numero.isdigit() or int(numero) < 1 or int(numero) > 15:
+            print("Número de comando inválido. Debe ser entre 01 y 15.")
             continue
 
-        print(f"> {linea}")
+        reproductor = Reproductor(cargar_catalogo("catalogo.csv"))
+        archivo = open(f"pruebas/Comandos/comandos_{int(numero):02d}.txt", encoding="utf-8-sig")
 
-        try:
-            reproductor.ejecutar(linea)
-        except Exception:
-            print("Error: comando no válido")
+        for linea in archivo:
+            linea = linea.strip()
+
+            if linea != "":
+                print(f"> {linea}")
+                reproductor.ejecutar(linea)
+
+        archivo.close()
+
 
 if __name__ == "__main__":
     main()
