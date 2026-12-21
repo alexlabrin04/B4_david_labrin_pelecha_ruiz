@@ -40,9 +40,9 @@ DATOS = [
     ("C4", "t4", "Y", 200),
     ("C5", "t5", "X", 100),
 ]
-POR_ARTISTA  = lambda n: n.dato.artista
-POR_DURACION = lambda n: n.dato.duracion
-POR_TITULO   = lambda n: n.dato.titulo
+POR_ARTISTA  = lambda c: c.artista
+POR_DURACION = lambda c: c.duracion
+POR_TITULO   = lambda c: c.titulo
 
 ALGORITMOS = {"INSERCION": ListaDoble.ordenar_insercion,
               "MERGE": ListaDoble.ordenar_merge}
@@ -131,6 +131,22 @@ def test_d1_y_d2():
     assert l.canciones_de("X") == ["C1", "C3", "C5"]
     assert l.canciones_de("Z") == []
     assert ListaDoble().duracion_total_rec() == 0
+
+def test_versiones_iterativas():
+    l = construir(DATOS)
+    assert l.canciones_de_iter("X") == ["C1", "C3", "C5"]
+    assert l.canciones_de_iter("Z") == []
+    actual = l.buscar("C3")
+    l.invertir_iter()
+    assert ids_adelante(l) == ["C5", "C4", "C3", "C2", "C1"]
+    assert actual.dato.id == "C3"
+    comprobar_enlaces(l)
+    l.invertir_iter()
+    assert ids_adelante(l) == ["C1", "C2", "C3", "C4", "C5"]
+    comprobar_enlaces(l)
+    vacia = ListaDoble()
+    vacia.invertir_iter()
+    comprobar_enlaces(vacia)
 
 if __name__ == "__main__":
     for nombre, f in list(globals().items()):
