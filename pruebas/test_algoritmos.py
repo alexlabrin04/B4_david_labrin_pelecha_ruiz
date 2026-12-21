@@ -14,7 +14,7 @@ from algoritmos import busqueda_binaria_rec
 
 
 def crear_catalogo():
-    # Construye una lista de prueba desordenada por id
+    # Construye una lista de prueba desordenada por id para las pruebas
     catalogo = []
     catalogo.append(Cancion("C007", "Entre dos tierras", "Héroes del silencio", 368))
     catalogo.append(Cancion("C002", "Otra noche", "Kaotiko", 190))
