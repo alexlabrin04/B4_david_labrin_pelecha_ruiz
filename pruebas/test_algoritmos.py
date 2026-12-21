@@ -12,6 +12,8 @@ from algoritmos import busqueda_secuencial
 from algoritmos import busqueda_binaria_iter
 from algoritmos import busqueda_binaria_rec
 
+
+
 def crear_catalogo():
 
     catalogo = []
