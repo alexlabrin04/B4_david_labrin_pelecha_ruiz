@@ -13,6 +13,9 @@ from algoritmos import busqueda_binaria_iter
 from algoritmos import busqueda_binaria_rec
 
 
+
+def crear_catalogo():
+
 def crear_catalogo():
     # Construye una lista de prueba desordenada por id para las pruebas
     catalogo = []
