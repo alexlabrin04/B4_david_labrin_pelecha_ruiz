@@ -194,9 +194,6 @@ class Reproductor:
             nodo = self.lista.insertar_en(posicion, cancion)
         print(f"Restaurada: {cancion} en posición {posicion + 1}")
 
-        if self.actual is None:
-            self.actual = nodo
-
         print(f"Restaurada: {cancion} en posición {posicion + 1}")
 
     # Busca una canción en la lista y la reproduce.
