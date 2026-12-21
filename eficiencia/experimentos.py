@@ -13,7 +13,7 @@ from algoritmos import busqueda_binaria_iter
 
 '''
 Importante detallar que la idea general del código es del grupo, sin embargo
-la implentación de time y de mathlib.pyplot ha sido hecha con ayuda de la 
+la implentación de time y de matplotlib.pyplot ha sido hecha con ayuda de la 
 Inteligencia Artificial
 '''
 
