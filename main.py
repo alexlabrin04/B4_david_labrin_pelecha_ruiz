@@ -1,19 +1,20 @@
+import csv
+import sys
+
 from algoritmos import ordenar_insercion_array
 from cancion import Cancion
 from reproductor import Reproductor
 
-
 def cargar_catalogo(ruta):
-    """Carga las canciones del archivo y las ordena por id."""
+    """Carga las canciones del CSV y las ordena por id."""
     catalogo = []
 
-    with open(ruta, encoding="utf-8-sig") as f:
-        # Saltamos la primera línea porque contiene la cabecera
-        next(f, None)
+    with open(ruta, encoding="utf-8-sig", newline="") as f:
+        # La cabecera nos dice si el separador es ; o ,
+        cabecera = f.readline()
+        separador = ";" if ";" in cabecera else ","
 
-        for linea in f:
-            fila = linea.strip().split(";")
-
+        for fila in csv.reader(f, delimiter=separador):
             # Comprobamos que la línea tenga todos los datos
             if len(fila) < 4:
                 continue
@@ -26,37 +27,36 @@ def cargar_catalogo(ruta):
             if duracion < 0:
                 continue
 
-            cancion = Cancion(
+            catalogo.append(Cancion(
                 fila[0].strip(),
                 fila[1].strip(),
                 fila[2].strip(),
                 duracion
-            )
+            ))
 
-            catalogo.append(cancion)
-
-    # Ordenamos las canciones por id
     ordenar_insercion_array(catalogo)
-
     return catalogo
 
 
 def main():
-    # Pedimos los nombres de los archivos
-    archivo_catalogo = input("Archivo del catálogo: ")
-    archivo_comandos = input("Archivo de comandos: ")
+    # Los nombres de los archivos se pasan al ejecutar el programa
+    if len(sys.argv) != 3:
+        print("Uso: python main.py catalogo.csv comandos.txt")
+        return
+
+    # Para que las tildes salgan bien también en Windows
+    sys.stdout.reconfigure(encoding="utf-8")
 
     try:
-        reproductor = Reproductor(cargar_catalogo(archivo_catalogo))
+        reproductor = Reproductor(cargar_catalogo(sys.argv[1]))
 
-        with open(archivo_comandos, encoding="utf-8-sig") as f:
+        with open(sys.argv[2], encoding="utf-8-sig") as f:
             lineas = f.read().splitlines()
 
-    except OSError as error:
+    except (OSError, UnicodeDecodeError, csv.Error) as error:
         print(f"Error al leer el archivo: {error}")
         return
 
-    # Ejecutamos los comandos del archivo
     for linea in lineas:
         linea = linea.strip()
 
@@ -69,7 +69,6 @@ def main():
             reproductor.ejecutar(linea)
         except Exception:
             print("Error: comando no válido")
-
 
 if __name__ == "__main__":
     main()
