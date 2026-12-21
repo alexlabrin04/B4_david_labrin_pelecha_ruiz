@@ -372,3 +372,17 @@ class Cola:
         viejo.sig = None
         self.n -= 1
         return
+
+    def frente(self):
+
+        if self.es_vacia():
+
+            return print("Cola vacia. No hay frente.")
+
+        return self.nodo_frente.dato
+
+
+    def es_vacia(self):
+
+        return self.n == 0
+
