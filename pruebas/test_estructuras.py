@@ -19,7 +19,7 @@ def test_lista_un_elemento():
     """Un elemento: insertar en 0 y sus propiedades"""
     l = ListaDoble()
     n = l.insertar_en(0, "solo")
-    assert l.tamano == 1 and l.primero == l.ultimo == n and n.dato == "solo"
+    assert l.n == 1 and l.primero == l.ultimo == n and n.dato == "solo"
     print("[PASS] Lista con un elemento")
 
 
@@ -77,7 +77,7 @@ def test_cola_vacia_y_suceso():
     c = Cola()
     assert c.es_vacia() and len(c) == 0
     assert c.desencolar() is None  # Ningún error, imprime y devuelve None
-    assert c.cima() is None        # Ningún error, imprime y devuelve None
+    assert c.frente() is None        # Ningún error, imprime y devuelve None
     print("[PASS] Cola vacía y operar")
 
 
@@ -85,12 +85,12 @@ def test_cola_uno_varios():
     """Cola: un elemento y varios elementos"""
     c = Cola()
     c.encolar("x")
-    assert len(c) == 1 and c.cima() == "x"
+    assert len(c) == 1 and c.frente() == "x"
 
     c.encolar("y"); c.encolar("z")
-    assert len(c) == 3 and c.cima() == "x"
+    assert len(c) == 3 and c.frente() == "x"
     assert c.desencolar() == "x"
-    assert len(c) == 2 and c.cima() == "y"
+    assert len(c) == 2 and c.frente() == "y"
     print("[PASS] Cola con uno y varios elementos")
 
 
