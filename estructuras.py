@@ -160,11 +160,11 @@ class ListaDoble:
 
         return print("El nodo no está en la lista")
 
-    def duracion_total_rec(self):
-        
+    def duracion_total_rec(self):  # D1 recursiva
+
         def suma(nodo):
 
-            if nodo is None:       
+            if nodo is None:        
 
                 return 0
 
@@ -172,7 +172,7 @@ class ListaDoble:
 
         return suma(self.primero)
 
-    def duracion_total_iter(self):  
+    def duracion_total_iter(self):  # D1 iterativa
 
         total = 0
         nodo_actual = self.primero
@@ -184,13 +184,13 @@ class ListaDoble:
 
         return total
 
-    def canciones_de(self, artista):
+    def canciones_de(self, artista):  # D2 recursiva
 
         resultado = []
 
         def recorrer(nodo):
 
-            if nodo is None:        
+            if nodo is None:       
 
                 return
 
@@ -204,15 +204,30 @@ class ListaDoble:
 
         return resultado
 
-    def invertir(self):
-       
+    def canciones_de_iter(self, artista):  # D2 iterativa
+
+        resultado = []
+        nodo_actual = self.primero
+
+        while nodo_actual is not None:
+
+            if nodo_actual.dato.artista == artista:
+
+                resultado.append(nodo_actual.dato.id)
+
+            nodo_actual = nodo_actual.sig
+
+        return resultado
+
+    def invertir(self):  # D3 recursiva
+
         def invertir_nodo(nodo):
 
             if nodo is None:
 
                 return
 
-            siguiente = nodo.sig    
+            siguiente = nodo.sig
             nodo.sig, nodo.ant = nodo.ant, nodo.sig
             invertir_nodo(siguiente)
 
@@ -220,9 +235,22 @@ class ListaDoble:
 
         self.primero, self.ultimo = self.ultimo, self.primero
 
-    def ordenar_insercion(self, clave): 
-       
+    def invertir_iter(self):  # D3 iterativa
+
+        nodo_actual = self.primero
+
+        while nodo_actual is not None:
+
+            siguiente = nodo_actual.sig
+            nodo_actual.sig, nodo_actual.ant = nodo_actual.ant, nodo_actual.sig
+            nodo_actual = siguiente
+
+        self.primero, self.ultimo = self.ultimo, self.primero
+
+    def ordenar_insercion(self, clave):  # F2
+
         if self.primero is None or self.primero.sig is None:
+
             return
 
         ultimo_ordenado = self.primero
@@ -232,7 +260,7 @@ class ListaDoble:
 
             siguiente = actual.sig
 
-            if not (clave(actual) < clave(ultimo_ordenado)):
+            if not (clave(actual.dato) < clave(ultimo_ordenado.dato)):
 
                 ultimo_ordenado = actual
 
@@ -246,19 +274,19 @@ class ListaDoble:
 
                 p = ultimo_ordenado
 
-                while p is not None and clave(actual) < clave(p):
+                while p is not None and clave(actual.dato) < clave(p.dato):
 
                     p = p.ant
 
                 if p is None:
-                    
+
                     actual.ant = None
                     actual.sig = self.primero
                     self.primero.ant = actual
                     self.primero = actual
 
                 else:
-                    
+
                     actual.ant = p
                     actual.sig = p.sig
                     p.sig.ant = actual
@@ -268,7 +296,7 @@ class ListaDoble:
 
         self.ultimo = ultimo_ordenado
 
-    def ordenar_merge(self, clave):
+    def ordenar_merge(self, clave):  # F3, D5
 
         def mitad(cabeza):
 
@@ -292,7 +320,7 @@ class ListaDoble:
 
                 return izq
 
-            if not (clave(der) < clave(izq)):
+            if not (clave(der.dato) < clave(izq.dato)):
 
                 cabeza = izq
                 izq = izq.sig
@@ -306,7 +334,7 @@ class ListaDoble:
 
             while izq is not None and der is not None:
 
-                if not (clave(der) < clave(izq)):
+                if not (clave(der.dato) < clave(izq.dato)):
 
                     cola.sig = izq
                     izq = izq.sig
@@ -336,7 +364,7 @@ class ListaDoble:
 
             medio = mitad(cabeza)
             segunda = medio.sig
-            medio.sig = None  
+            medio.sig = None
 
             return mezclar(ordenar(cabeza), ordenar(segunda))
 
@@ -369,7 +397,6 @@ class Pila:
         self.nodo_cima = None
         self.n = 0
 
-
     def apilar(self, x):
 
         nuevo = NodoSimple(x)
@@ -377,7 +404,6 @@ class Pila:
         nuevo.sig = self.nodo_cima
         self.nodo_cima = nuevo
         self.n += 1
-
 
     def desapilar(self):
 
@@ -394,7 +420,6 @@ class Pila:
 
         return valor
 
-
     def cima(self):
 
         if self.es_vacia():
@@ -403,11 +428,9 @@ class Pila:
 
         return self.nodo_cima.dato
 
-
     def es_vacia(self):
 
         return self.n == 0
-
 
     def __len__(self):
 
@@ -422,11 +445,9 @@ class Cola:
         self.nodo_final = None
         self.n = 0
 
-
     def __len__(self):
 
         return self.n
-
 
     def encolar(self, x):
 
@@ -443,7 +464,6 @@ class Cola:
             self.nodo_final = nuevo
 
         self.n += 1
-
 
     def desencolar(self):
 
@@ -465,7 +485,6 @@ class Cola:
 
         return valor
 
-
     def frente(self):
 
         if self.es_vacia():
@@ -473,7 +492,6 @@ class Cola:
             return print("Cola vacia. No hay frente.")
 
         return self.nodo_frente.dato
-
 
     def es_vacia(self):
 
