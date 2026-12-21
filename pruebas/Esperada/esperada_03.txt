@@ -1,14 +1,16 @@
-> AGREGAR C099
-Error: C099 no existe en el catálogo
-> INSERTAR C099
-Error: C099 no existe en el catálogo
-> PEDIR C099
-Error: C099 no existe en el catálogo
-> IR_A C099
-Error: C099 no existe en el catálogo
+> AGREGAR C001
+Añadida: C001 Never Gonna Give You Up - Rick Astley (3:32)
+> INSERTAR C001
+Insertada tras la actual: C001 Never Gonna Give You Up - Rick Astley (3:32)
+> PEDIR C001
+Petición registrada: C001 (en cola: 1)
+> IR_A C001
+Sonando: C001 Never Gonna Give You Up - Rick Astley (3:32)
 > BAILAR C001
 Comando desconocido: BAILAR
 > agregar C001
 Comando desconocido: agregar
 > MOSTRAR
-(lista vacía)
+Lista (2 canciones):
+* 1. C001 Never Gonna Give You Up - Rick Astley (3:32)
+  2. C001 Never Gonna Give You Up - Rick Astley (3:32)

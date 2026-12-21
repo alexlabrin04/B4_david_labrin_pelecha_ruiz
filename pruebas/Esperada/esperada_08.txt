@@ -6,7 +6,7 @@ Petición registrada: C003 (en cola: 1)
 Procesadas 1 peticiones
 > MOSTRAR
 Lista (1 canciones):
-* 1. C003 Norte y sur - Kilómetro Sur (3:47)
+* 1. C003 Rara Vez - Milo J (2:08)
 > PEDIR C008
 Petición registrada: C008 (en cola: 1)
 > PEDIR C001
@@ -17,6 +17,6 @@ Procesadas 2 peticiones
 Procesadas 0 peticiones
 > MOSTRAR
 Lista (3 canciones):
-* 1. C003 Norte y sur - Kilómetro Sur (3:47)
-  2. C008 Papel mojado - Kilómetro Sur (3:00)
-  3. C001 Faros al norte - Los Faros (4:23)
+* 1. C003 Rara Vez - Milo J (2:08)
+  2. C008 Together Forever - Rick Astley (3:25)
+  3. C001 Never Gonna Give You Up - Rick Astley (3:32)

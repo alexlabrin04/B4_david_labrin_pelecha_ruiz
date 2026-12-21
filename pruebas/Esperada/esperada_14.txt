@@ -1,32 +1,32 @@
 > AGREGAR C001
-Añadida: C001 Faros al norte - Los Faros (4:23)
+Añadida: C001 Never Gonna Give You Up - Rick Astley (3:32)
 > AGREGAR C002
-Añadida: C002 Luz de marzo - Los Faros (3:32)
+Añadida: C002 El señor de la noche - Don Omar (5:24)
 > AGREGAR C004
-Añadida: C004 Ciudad dormida - Marta Solé (3:51)
+Añadida: C004 Red Bull Espiral #06 - Disobey (3:54)
 > AGREGAR C007
-Añadida: C007 Río de invierno - Marta Solé (4:05)
-> BUSCAR_ARTISTA Los Faros
-Canciones de Los Faros: C001, C002
-> BUSCAR_ARTISTA Marta Solé
-Canciones de Marta Solé: C004, C007
-> BUSCAR_ARTISTA Nube Alta
-Ninguna canción de Nube Alta
+Añadida: C007 Dale Don Dale - Don Omar (3:32)
+> BUSCAR_ARTISTA Don Omar
+Canciones de Don Omar: C002, C007
+> BUSCAR_ARTISTA Rick Astley
+Canciones de Rick Astley: C001
+> BUSCAR_ARTISTA Milo J
+Ninguna canción de Milo J
 > DURACION
-Duración total: 15:51 (4 canciones)
+Duración total: 16:22 (4 canciones)
 > ELIMINAR
-Eliminada: C001 Faros al norte - Los Faros (4:23)
-Sonando: C002 Luz de marzo - Los Faros (3:32)
+Eliminada: C001 Never Gonna Give You Up - Rick Astley (3:32)
+Sonando: C002 El señor de la noche - Don Omar (5:24)
 > ELIMINAR
-Eliminada: C002 Luz de marzo - Los Faros (3:32)
-Sonando: C004 Ciudad dormida - Marta Solé (3:51)
+Eliminada: C002 El señor de la noche - Don Omar (5:24)
+Sonando: C004 Red Bull Espiral #06 - Disobey (3:54)
 > ELIMINAR
-Eliminada: C004 Ciudad dormida - Marta Solé (3:51)
-Sonando: C007 Río de invierno - Marta Solé (4:05)
+Eliminada: C004 Red Bull Espiral #06 - Disobey (3:54)
+Sonando: C007 Dale Don Dale - Don Omar (3:32)
 > ELIMINAR
-Eliminada: C007 Río de invierno - Marta Solé (4:05)
+Eliminada: C007 Dale Don Dale - Don Omar (3:32)
 Lista vacía
 > DURACION
 Duración total: 0:00 (0 canciones)
-> BUSCAR_ARTISTA Los Faros
-Ninguna canción de Los Faros
+> BUSCAR_ARTISTA Don Omar
+Ninguna canción de Don Omar
