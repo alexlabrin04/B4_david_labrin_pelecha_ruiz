@@ -1,79 +1,82 @@
 > AGREGAR C002
-Añadida: C002 Luz de marzo - Los Faros (3:32)
+Añadida: C002 El señor de la noche - Don Omar (5:24)
 > AGREGAR C007
-Añadida: C007 Río de invierno - Marta Solé (4:05)
+Añadida: C007 Dale Don Dale - Don Omar (3:32)
 > AGREGAR C005
-Añadida: C005 Kilómetro cero - Nube Alta (3:18)
+Añadida: C005 NUKETOWN - Disobey (3:18)
 > MOSTRAR
 Lista (3 canciones):
-* 1. C002 Luz de marzo - Los Faros (3:32)
-  2. C007 Río de invierno - Marta Solé (4:05)
-  3. C005 Kilómetro cero - Nube Alta (3:18)
+* 1. C002 El señor de la noche - Don Omar (5:24)
+  2. C007 Dale Don Dale - Don Omar (3:32)
+  3. C005 NUKETOWN - Disobey (3:18)
 > SIGUIENTE
-Sonando: C007 Río de invierno - Marta Solé (4:05)
+Sonando: C007 Dale Don Dale - Don Omar (3:32)
 > INSERTAR C001
-Insertada tras la actual: C001 Faros al norte - Los Faros (4:23)
+Insertada tras la actual: C001 Never Gonna Give You Up - Rick Astley (3:32)
 > SIGUIENTE
-Sonando: C001 Faros al norte - Los Faros (4:23)
+Sonando: C001 Never Gonna Give You Up - Rick Astley (3:32)
 > SIGUIENTE
-Sonando: C005 Kilómetro cero - Nube Alta (3:18)
+Sonando: C005 NUKETOWN - Disobey (3:18)
 > SIGUIENTE
-Fin de la lista. Sigue sonando: C005 Kilómetro cero - Nube Alta (3:18)
+Fin de la lista. Sigue sonando: C005 NUKETOWN - Disobey (3:18)
 > ANTERIOR
-Sonando: C001 Faros al norte - Los Faros (4:23)
+Sonando: C001 Never Gonna Give You Up - Rick Astley (3:32)
 > ELIMINAR
-Eliminada: C001 Faros al norte - Los Faros (4:23)
-Sonando: C005 Kilómetro cero - Nube Alta (3:18)
+Eliminada: C001 Never Gonna Give You Up - Rick Astley (3:32)
+Sonando: C005 NUKETOWN - Disobey (3:18)
 > MOSTRAR
 Lista (3 canciones):
-  1. C002 Luz de marzo - Los Faros (3:32)
-  2. C007 Río de invierno - Marta Solé (4:05)
-* 3. C005 Kilómetro cero - Nube Alta (3:18)
+  1. C002 El señor de la noche - Don Omar (5:24)
+  2. C007 Dale Don Dale - Don Omar (3:32)
+* 3. C005 NUKETOWN - Disobey (3:18)
 > DESHACER
-Restaurada: C001 Faros al norte - Los Faros (4:23) en posición 3
+Restaurada: C001 Never Gonna Give You Up - Rick Astley (3:32) en posición 3
 > PEDIR C006
 Petición registrada: C006 (en cola: 1)
-> PEDIR C099
-Error: C099 no existe en el catálogo
+> PEDIR C001
+Petición registrada: C001 (en cola: 2)
 > PEDIR C004
-Petición registrada: C004 (en cola: 2)
+Petición registrada: C004 (en cola: 3)
 > PROCESAR
-Procesadas 2 peticiones
+Procesadas 3 peticiones
 > MOSTRAR
-Lista (6 canciones):
-  1. C002 Luz de marzo - Los Faros (3:32)
-  2. C007 Río de invierno - Marta Solé (4:05)
-  3. C001 Faros al norte - Los Faros (4:23)
-* 4. C005 Kilómetro cero - Nube Alta (3:18)
-  5. C006 Última estación - Nube Alta (5:05)
-  6. C004 Ciudad dormida - Marta Solé (3:51)
-> BUSCAR_ARTISTA Marta Solé
-Canciones de Marta Solé: C007, C004
+Lista (7 canciones):
+  1. C002 El señor de la noche - Don Omar (5:24)
+  2. C007 Dale Don Dale - Don Omar (3:32)
+  3. C001 Never Gonna Give You Up - Rick Astley (3:32)
+* 4. C005 NUKETOWN - Disobey (3:18)
+  5. C006 Cuando El Agua Hirviendo - Milo J (2:56)
+  6. C001 Never Gonna Give You Up - Rick Astley (3:32)
+  7. C004 Red Bull Espiral #06 - Disobey (3:54)
+> BUSCAR_ARTISTA Rick Astley
+Canciones de Rick Astley: C001, C001
 > DURACION
-Duración total: 24:14 (6 canciones)
+Duración total: 26:08 (7 canciones)
 > ORDENAR duracion MERGE
 Lista ordenada por duracion (MERGE)
 > MOSTRAR
-Lista (6 canciones):
-* 1. C005 Kilómetro cero - Nube Alta (3:18)
-  2. C002 Luz de marzo - Los Faros (3:32)
-  3. C004 Ciudad dormida - Marta Solé (3:51)
-  4. C007 Río de invierno - Marta Solé (4:05)
-  5. C001 Faros al norte - Los Faros (4:23)
-  6. C006 Última estación - Nube Alta (5:05)
+Lista (7 canciones):
+  1. C006 Cuando El Agua Hirviendo - Milo J (2:56)
+* 2. C005 NUKETOWN - Disobey (3:18)
+  3. C007 Dale Don Dale - Don Omar (3:32)
+  4. C001 Never Gonna Give You Up - Rick Astley (3:32)
+  5. C001 Never Gonna Give You Up - Rick Astley (3:32)
+  6. C004 Red Bull Espiral #06 - Disobey (3:54)
+  7. C002 El señor de la noche - Don Omar (5:24)
 > IR_A C004
-Sonando: C004 Ciudad dormida - Marta Solé (3:51)
+Sonando: C004 Red Bull Espiral #06 - Disobey (3:54)
 > ORDENAR titulo INSERCION
 Lista ordenada por titulo (INSERCION)
 > INVERTIR
 Lista invertida
 > MOSTRAR
-Lista (6 canciones):
-  1. C006 Última estación - Nube Alta (5:05)
-  2. C007 Río de invierno - Marta Solé (4:05)
-  3. C002 Luz de marzo - Los Faros (3:32)
-  4. C005 Kilómetro cero - Nube Alta (3:18)
-  5. C001 Faros al norte - Los Faros (4:23)
-* 6. C004 Ciudad dormida - Marta Solé (3:51)
+Lista (7 canciones):
+* 1. C004 Red Bull Espiral #06 - Disobey (3:54)
+  2. C001 Never Gonna Give You Up - Rick Astley (3:32)
+  3. C001 Never Gonna Give You Up - Rick Astley (3:32)
+  4. C005 NUKETOWN - Disobey (3:18)
+  5. C002 El señor de la noche - Don Omar (5:24)
+  6. C007 Dale Don Dale - Don Omar (3:32)
+  7. C006 Cuando El Agua Hirviendo - Milo J (2:56)
 > HISTORIAL 4
 Historial (últimas 4): C004, C005, C001, C005

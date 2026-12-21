@@ -10,5 +10,5 @@ Nada que deshacer
 (lista vacía)
 > DURACION
 Duración total: 0:00 (0 canciones)
-> BUSCAR_ARTISTA Los Faros
-Ninguna canción de Los Faros
+> BUSCAR_ARTISTA Don Omar
+Ninguna canción de Don Omar
