@@ -192,6 +192,7 @@ class Reproductor:
             nodo = self.lista.insertar_final(cancion)
         else:
             nodo = self.lista.insertar_en(posicion, cancion)
+        print(f"Restaurada: {cancion} en posición {posicion + 1}")
 
         if self.actual is None:
             self.actual = nodo
