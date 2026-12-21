@@ -1,8 +1,8 @@
+import sys
 from algoritmos import busqueda_binaria_iter, ordenar_insercion_array
 from estructuras import ListaDoble, Pila, Cola
 
-# Pasa los segundos a minutos y segundos.
-# Si hay más de una hora, también muestra las horas.
+# Convierte los segundos en minutos y segundos.
 def formatear_duracion(segundos):
     horas = segundos // 3600
     minutos = (segundos % 3600) // 60
@@ -13,11 +13,23 @@ def formatear_duracion(segundos):
 
     return f"{minutos}:{seg:02d}"
 
-# Permite elegir el atributo por el que ordenar las canciones.
+# Funciones para obtener los datos de cada canción.
+def obtener_titulo(c):
+    return c.titulo
+
+
+def obtener_artista(c):
+    return c.artista
+
+
+def obtener_duracion(c):
+    return c.duracion
+
+# Diccionario con los campos que se pueden utilizar para ordenar.
 CLAVES = {
-    "titulo": lambda c: c.titulo,
-    "artista": lambda c: c.artista,
-    "duracion": lambda c: c.duracion,
+    "titulo": obtener_titulo,
+    "artista": obtener_artista,
+    "duracion": obtener_duracion,
 }
 
 
@@ -25,18 +37,18 @@ class Reproductor:
     """Gestiona la lista de reproducción y sus comandos."""
 
     def __init__(self, catalogo):
-        # Ordenamos el catálogo para poder usar búsqueda binaria.
+        # Ordenamos el catálogo para poder utilizar búsqueda binaria.
         self.catalogo = catalogo
         ordenar_insercion_array(self.catalogo)
 
-        # Creamos las estructuras que necesita el reproductor.
+        # Creamos las estructuras necesarias.
         self.lista = ListaDoble()
         self.actual = None
         self.historial = Pila()
         self.deshacer = Pila()
         self.peticiones = Cola()
 
-        # Relacionamos cada comando con su método.
+        # Relacionamos cada comando con su función.
         self._comandos = {
             "AGREGAR": self._agregar,
             "INSERTAR": self._insertar,
@@ -55,7 +67,7 @@ class Reproductor:
             "MOSTRAR": self._mostrar,
         }
 
-    # Ejecuta el comando que se ha escrito.
+    # Ejecuta el comando introducido.
     def ejecutar(self, linea):
         partes = linea.strip().split(None, 1)
 
@@ -88,9 +100,9 @@ class Reproductor:
         self.historial.apilar(nodo.dato)
         print(f"Sonando: {nodo.dato}")
 
-    # Comprueba si la lista puede utilizar los métodos recursivos.
+    # Comprueba si podemos utilizar los métodos recursivos.
     def _cabe_en_recursion(self):
-        return len(self.lista) < 900
+        return len(self.lista) < sys.getrecursionlimit() - 100
 
     # Añade una canción al final de la lista.
     def _agregar(self, id):
@@ -101,7 +113,6 @@ class Reproductor:
 
         nodo = self.lista.insertar_final(cancion)
 
-        # Si es la primera canción, la seleccionamos.
         if self.actual is None:
             self.actual = nodo
 
@@ -155,7 +166,7 @@ class Reproductor:
         posicion = self.lista.indice(nodo)
         self.deshacer.apilar((nodo.dato, posicion))
 
-        # Seleccionamos la siguiente canción o la anterior.
+        # Seleccionamos la siguiente o la anterior.
         nuevo = nodo.sig if nodo.sig is not None else nodo.ant
 
         self.lista.eliminar(nodo)
@@ -175,7 +186,7 @@ class Reproductor:
 
         cancion, posicion = self.deshacer.desapilar()
 
-        # Si la posición ya no existe, la ponemos al final.
+        # Si la posición ya no existe, la añadimos al final.
         if posicion >= len(self.lista):
             posicion = len(self.lista)
             nodo = self.lista.insertar_final(cancion)
@@ -209,7 +220,7 @@ class Reproductor:
         self.peticiones.encolar(cancion)
         print(f"Petición registrada: {id} (en cola: {len(self.peticiones)})")
 
-    # Añade todas las canciones pendientes al final de la lista.
+    # Procesa las peticiones pendientes.
     def _procesar(self, _):
         k = 0
 
@@ -223,7 +234,7 @@ class Reproductor:
 
         print(f"Procesadas {k} peticiones")
 
-    # Busca todas las canciones de un artista.
+    # Busca las canciones de un artista.
     def _buscar_artista(self, artista):
         if self._cabe_en_recursion():
             ids = self.lista.canciones_de(artista)
@@ -245,7 +256,7 @@ class Reproductor:
         print(f"Duración total: {formatear_duracion(total)} "
               f"({len(self.lista)} canciones)")
 
-    # Ordena las canciones por el campo y algoritmo indicados.
+    # Ordena las canciones por el campo indicado.
     def _ordenar(self, argumento):
         partes = argumento.split()
 
@@ -285,7 +296,7 @@ class Reproductor:
         auxiliar = Pila()
         ids = []
 
-        # Guardamos temporalmente las canciones para consultar el historial.
+        # Guardamos temporalmente las canciones para mostrarlas.
         for _ in range(k):
             cancion = self.historial.desapilar()
             ids.append(cancion.id)
@@ -308,6 +319,7 @@ class Reproductor:
         nodo = self.lista.primero
         i = 1
 
+        # Recorremos la lista mostrando cada canción.
         while nodo is not None:
             marca = "*" if nodo is self.actual else " "
             print(f"{marca} {i}. {nodo.dato}")
