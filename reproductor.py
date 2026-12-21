@@ -14,16 +14,16 @@ def formatear_duracion(segundos):
     return f"{minutos}:{seg:02d}"
 
 # Funciones para obtener los datos de cada canción.
-def obtener_titulo(c):
-    return c.titulo
+def obtener_titulo(nodo):
+    return nodo.dato.titulo
 
 
-def obtener_artista(c):
-    return c.artista
+def obtener_artista(nodo):
+    return nodo.dato.artista
 
 
-def obtener_duracion(c):
-    return c.duracion
+def obtener_duracion(nodo):
+    return nodo.dato.duracion
 
 # Diccionario con los campos que se pueden utilizar para ordenar.
 CLAVES = {
@@ -192,6 +192,7 @@ class Reproductor:
             nodo = self.lista.insertar_final(cancion)
         else:
             nodo = self.lista.insertar_en(posicion, cancion)
+        print(f"Restaurada: {cancion} en posición {posicion + 1}")
 
         if self.actual is None:
             self.actual = nodo
