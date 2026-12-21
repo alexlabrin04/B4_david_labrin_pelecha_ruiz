@@ -1,3 +1,9 @@
+'''
+No es nada raro, literalmente es la implementación de 
+ListaEnlazada (Cambiando el nombre por ListaDoble por el enunciado)
+Y las clases Pila y Cola, hechas en clase
+'''
+
 class Nodo:
 
     def __init__(self, dato):
@@ -267,7 +273,9 @@ class ListaDoble:
             actual = siguiente
 
         self.ultimo = ultimo_ordenado
-
+    '''
+    Estas funciones son nuevas implementaciones
+    '''
     def ordenar_merge(self, clave):
 
         def mitad(cabeza):

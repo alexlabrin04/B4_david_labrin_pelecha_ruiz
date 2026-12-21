@@ -1,32 +1,32 @@
 > AGREGAR C001
-Añadida: C001 Faros al norte - Los Faros (4:23)
+Añadida: C001 Never Gonna Give You Up - Rick Astley (3:32)
 > AGREGAR C002
-Añadida: C002 Luz de marzo - Los Faros (3:32)
+Añadida: C002 El señor de la noche - Don Omar (5:24)
 > AGREGAR C003
-Añadida: C003 Norte y sur - Kilómetro Sur (3:47)
+Añadida: C003 Rara Vez - Milo J (2:08)
 > AGREGAR C004
-Añadida: C004 Ciudad dormida - Marta Solé (3:51)
+Añadida: C004 Red Bull Espiral #06 - Disobey (3:54)
 > IR_A C003
-Sonando: C003 Norte y sur - Kilómetro Sur (3:47)
+Sonando: C003 Rara Vez - Milo J (2:08)
 > INVERTIR
 Lista invertida
 > MOSTRAR
 Lista (4 canciones):
-  1. C004 Ciudad dormida - Marta Solé (3:51)
-* 2. C003 Norte y sur - Kilómetro Sur (3:47)
-  3. C002 Luz de marzo - Los Faros (3:32)
-  4. C001 Faros al norte - Los Faros (4:23)
+  1. C004 Red Bull Espiral #06 - Disobey (3:54)
+* 2. C003 Rara Vez - Milo J (2:08)
+  3. C002 El señor de la noche - Don Omar (5:24)
+  4. C001 Never Gonna Give You Up - Rick Astley (3:32)
 > SIGUIENTE
-Sonando: C002 Luz de marzo - Los Faros (3:32)
+Sonando: C002 El señor de la noche - Don Omar (5:24)
 > SIGUIENTE
-Sonando: C001 Faros al norte - Los Faros (4:23)
+Sonando: C001 Never Gonna Give You Up - Rick Astley (3:32)
 > SIGUIENTE
-Fin de la lista. Sigue sonando: C001 Faros al norte - Los Faros (4:23)
+Fin de la lista. Sigue sonando: C001 Never Gonna Give You Up - Rick Astley (3:32)
 > ANTERIOR
-Sonando: C002 Luz de marzo - Los Faros (3:32)
+Sonando: C002 El señor de la noche - Don Omar (5:24)
 > ANTERIOR
-Sonando: C003 Norte y sur - Kilómetro Sur (3:47)
+Sonando: C003 Rara Vez - Milo J (2:08)
 > ANTERIOR
-Sonando: C004 Ciudad dormida - Marta Solé (3:51)
+Sonando: C004 Red Bull Espiral #06 - Disobey (3:54)
 > ANTERIOR
-Inicio de la lista. Sigue sonando: C004 Ciudad dormida - Marta Solé (3:51)
+Inicio de la lista. Sigue sonando: C004 Red Bull Espiral #06 - Disobey (3:54)

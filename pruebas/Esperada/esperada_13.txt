@@ -1,15 +1,15 @@
 > AGREGAR C001
-Añadida: C001 Faros al norte - Los Faros (4:23)
+Añadida: C001 Never Gonna Give You Up - Rick Astley (3:32)
 > AGREGAR C002
-Añadida: C002 Luz de marzo - Los Faros (3:32)
+Añadida: C002 El señor de la noche - Don Omar (5:24)
 > AGREGAR C003
-Añadida: C003 Norte y sur - Kilómetro Sur (3:47)
+Añadida: C003 Rara Vez - Milo J (2:08)
 > SIGUIENTE
-Sonando: C002 Luz de marzo - Los Faros (3:32)
+Sonando: C002 El señor de la noche - Don Omar (5:24)
 > SIGUIENTE
-Sonando: C003 Norte y sur - Kilómetro Sur (3:47)
+Sonando: C003 Rara Vez - Milo J (2:08)
 > ANTERIOR
-Sonando: C002 Luz de marzo - Los Faros (3:32)
+Sonando: C002 El señor de la noche - Don Omar (5:24)
 > HISTORIAL 2
 Historial (últimas 2): C002, C003
 > HISTORIAL 2
@@ -17,4 +17,4 @@ Historial (últimas 2): C002, C003
 > HISTORIAL 99
 Historial (últimas 3): C002, C003, C002
 > SIGUIENTE
-Sonando: C003 Norte y sur - Kilómetro Sur (3:47)
+Sonando: C003 Rara Vez - Milo J (2:08)

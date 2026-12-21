@@ -1,30 +1,30 @@
 > INSERTAR C003
-Insertada tras la actual: C003 Norte y sur - Kilómetro Sur (3:47)
+Insertada tras la actual: C003 Rara Vez - Milo J (2:08)
 > MOSTRAR
 Lista (1 canciones):
-* 1. C003 Norte y sur - Kilómetro Sur (3:47)
+* 1. C003 Rara Vez - Milo J (2:08)
 > INSERTAR C005
-Insertada tras la actual: C005 Kilómetro cero - Nube Alta (3:18)
+Insertada tras la actual: C005 NUKETOWN - Disobey (3:18)
 > MOSTRAR
 Lista (2 canciones):
-* 1. C003 Norte y sur - Kilómetro Sur (3:47)
-  2. C005 Kilómetro cero - Nube Alta (3:18)
+* 1. C003 Rara Vez - Milo J (2:08)
+  2. C005 NUKETOWN - Disobey (3:18)
 > INSERTAR C008
-Insertada tras la actual: C008 Papel mojado - Kilómetro Sur (3:00)
+Insertada tras la actual: C008 Together Forever - Rick Astley (3:25)
 > MOSTRAR
 Lista (3 canciones):
-* 1. C003 Norte y sur - Kilómetro Sur (3:47)
-  2. C008 Papel mojado - Kilómetro Sur (3:00)
-  3. C005 Kilómetro cero - Nube Alta (3:18)
+* 1. C003 Rara Vez - Milo J (2:08)
+  2. C008 Together Forever - Rick Astley (3:25)
+  3. C005 NUKETOWN - Disobey (3:18)
 > SIGUIENTE
-Sonando: C008 Papel mojado - Kilómetro Sur (3:00)
+Sonando: C008 Together Forever - Rick Astley (3:25)
 > SIGUIENTE
-Sonando: C005 Kilómetro cero - Nube Alta (3:18)
+Sonando: C005 NUKETOWN - Disobey (3:18)
 > INSERTAR C001
-Insertada tras la actual: C001 Faros al norte - Los Faros (4:23)
+Insertada tras la actual: C001 Never Gonna Give You Up - Rick Astley (3:32)
 > MOSTRAR
 Lista (4 canciones):
-  1. C003 Norte y sur - Kilómetro Sur (3:47)
-  2. C008 Papel mojado - Kilómetro Sur (3:00)
-* 3. C005 Kilómetro cero - Nube Alta (3:18)
-  4. C001 Faros al norte - Los Faros (4:23)
+  1. C003 Rara Vez - Milo J (2:08)
+  2. C008 Together Forever - Rick Astley (3:25)
+* 3. C005 NUKETOWN - Disobey (3:18)
+  4. C001 Never Gonna Give You Up - Rick Astley (3:32)

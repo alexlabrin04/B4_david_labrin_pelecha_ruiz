@@ -1,9 +1,9 @@
 > DESHACER
 Nada que deshacer
 > AGREGAR C004
-Añadida: C004 Ciudad dormida - Marta Solé (3:51)
+Añadida: C004 Red Bull Espiral #06 - Disobey (3:54)
 > ELIMINAR
-Eliminada: C004 Ciudad dormida - Marta Solé (3:51)
+Eliminada: C004 Red Bull Espiral #06 - Disobey (3:54)
 Lista vacía
 > MOSTRAR
 (lista vacía)
@@ -12,9 +12,9 @@ Lista vacía
 > ELIMINAR
 Lista vacía
 > DESHACER
-Restaurada: C004 Ciudad dormida - Marta Solé (3:51) en posición 1
+Restaurada: C004 Red Bull Espiral #06 - Disobey (3:54) en posición 1
 > MOSTRAR
 Lista (1 canciones):
-* 1. C004 Ciudad dormida - Marta Solé (3:51)
+  1. C004 Red Bull Espiral #06 - Disobey (3:54)
 > DESHACER
 Nada que deshacer
