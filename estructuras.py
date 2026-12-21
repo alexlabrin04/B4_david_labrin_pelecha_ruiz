@@ -273,7 +273,9 @@ class ListaDoble:
             actual = siguiente
 
         self.ultimo = ultimo_ordenado
-
+    '''
+    Estas funciones son nuevas implementaciones
+    '''
     def ordenar_merge(self, clave):
 
         def mitad(cabeza):
